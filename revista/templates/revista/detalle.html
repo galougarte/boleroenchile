@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ articulo.title }} - Revista Bolero en Chile{% endblock %}
+
+{% block content %}
+    <article class="articulo-detalle">
+        <!-- Subsección -->
+        <span class="badge bg-secondary mb-2">{{ articulo.get_seccion_display }}</span>
+        
+        <!-- Título -->
+        <h1 class="mb-3">{{ articulo.title }}</h1>
+        
+        <!-- Autor y Fecha -->
+        <p class="text-muted">Por <strong>{{ articulo.author }}</strong> | Publicado el {{ articulo.published_at|date:"d M, Y" }}</p>
+
+        <!-- Fotografía del artículo corregida -->
+        {% if articulo.imagen %}
+            <div class="my-4 text-center">
+                <img src="{{ articulo.imagen.url }}" alt="{{ articulo.title }}" class="img-fluid rounded shadow-sm" style="max-height: 500px; object-fit: cover;">
+            </div>
+        {% endif %}
+
+        <!-- Contenido formateado con saltos de línea y párrafos reales -->
+        <div class="contenido-texto mt-4" style="line-height: 1.8; font-size: 1.1rem;">
+            {{ articulo.content|linebreaks }}
+        </div>
+
+        <!-- Enlace para volver al listado -->
+        <div class="mt-5">
+            <a href="{% url 'revista_index' %}" class="btn btn-outline-secondary">← Volver al listado</a>
+        </div>
+    </article>
+{% endblock %}

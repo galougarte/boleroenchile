@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ noticia.title }} - Bolero en Chile{% endblock %}
+
+{% block content %}
+    <article style="max-width: 800px; margin: 20px 0;">
+        <h1>{{ noticia.title }}</h1>
+        <p><small>Publicado el {{ noticia.published_at|date:"d M Y" }}</small></p>
+        
+        {% if noticia.bajada %}
+            <p style="font-size: 1.1em; color: #555;"><strong>{{ noticia.bajada }}</strong></p>
+        {% endif %}
+
+        {% if noticia.imagen %}
+            <img src="{{ noticia.imagen.url }}" alt="{{ noticia.title }}" style="max-width: 100%; height: auto; margin: 15px 0;">
+        {% endif %}
+
+        <div style="line-height: 1.6; margin-top: 20px;">
+            {{ noticia.contenido|linebreaks }}
+        </div>
+    </article>
+
+    <hr>
+    <p><a href="{% url 'noticias_list' %}">← Volver a todas las noticias</a></p>
+{% endblock %}

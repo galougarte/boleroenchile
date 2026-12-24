@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Inicio - Bolero en Chile{% endblock %}
+
+{% block content %}
+<article class="quienes-somos-page">
+    <header class="qs-header">
+        <span class="qs-kicker">Archivo documental y revista cultural</span>
+        <h1>Bienvenido a Bolero en Chile</h1>
+        <p class="qs-lead">
+            Este es el espacio de encuentro para la investigación, la memoria, la difusión y el disfrute del
+            bolero en nuestro país. Nacido desde la práctica musical y el rigor documental, este archivo abierto
+            busca rescatar las raíces, las voces y las historias que han dado forma a la tradición bolerística nacional.
+        </p>
+    </header>
+
+    <hr class="qs-divider">
+
+    <section class="qs-section">
+        <p>
+            Desde las bohemias porteñas y santiaguinas, los tríos de guitarras y la época de oro de la radiofonía
+            hasta los intérpretes, compositores y agrupaciones que hoy mantienen vivo el género con lenguaje propio,
+            aquí encontrarás crónicas históricas, ensayos críticos, registros audiovisuales, fonoteca y la actualidad
+            de nuestra escena.
+        </p>
+        <p>
+            Te invitamos a recorrer los artículos de nuestra <strong>Revista</strong>, sumergirte en los registros del
+            archivo <strong>Multimedia</strong>, revisar las últimas <strong>Noticias</strong> y sumarte a este
+            proyecto colectivo dedicado a poner en valor el bolero hecho en Chile.
+        </p>
+    </section>
+
+    <hr class="qs-divider">
+
+    <section class="convocatoria-box">
+        <p style="margin-bottom: 10px;">
+            <strong>¿Quieres conocer más sobre esta iniciativa o aportar con investigación y material de archivo?</strong>
+        </p>
+        <a href="{% url 'quienes_somos' %}" class="btn-outline-secondary">Conoce el proyecto y cómo colaborar</a>
+    </section>
+</article>
+{% endblock %}

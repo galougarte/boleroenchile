@@ -1,0 +1,125 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Archivo Multimedia - Bolero en Chile{% endblock %}
+
+{% block content %}
+    <h1>Archivo Multimedia y Sonoro</h1>
+    <p>Registros fonográficos, conciertos y cápsulas en video del bolero nacional e internacional.</p>
+
+    <!-- Pestañas solo para Imágenes y Videos -->
+    <ul class="nav nav-tabs my-4">
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'imagen' or not seccion_activa or seccion_activa == 'todos' %}active{% endif %}" href="{% url 'multimedia_seccion' 'imagen' %}">Imágenes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'video' %}active{% endif %}" href="{% url 'multimedia_seccion' 'video' %}">Videos</a>
+        </li>
+    </ul>
+
+    <hr>
+
+    <!-- SECCIÓN 1: IMÁGENES -->
+    <section aria-label="Imágenes">
+        <h2>Imágenes</h2>
+
+        {% for item in elementos %}
+            {% if item.tipo == 'imagen' %}
+                <article style="margin-bottom: 30px; padding: 15px; background: #f9f9f9; border-left: 4px solid #8b0000;">
+                    <h3>{{ item.title }} <small>({{ item.get_tipo_display }})</small></h3>
+                    <p>{{ item.description }}</p>
+
+                    {% if item.imagen %}
+                        <div style="margin: 15px 0;">
+                            <img src="{{ item.imagen.url }}" alt="{{ item.title }}" class="img-fluid rounded" style="max-height: 400px; object-fit: cover;">
+                        </div>
+                    {% endif %}
+
+                    <p><small>Publicado el {{ item.published_at|date:"d M Y" }}</small></p>
+                </article>
+            {% endif %}
+        {% empty %}
+            <p>Aún no hay archivos multimedia cargados. Entra al <a href="{% url 'admin:index' %}">Panel de Administración</a> para agregar el primero.</p>
+        {% endfor %}
+    </section>
+
+    <hr class="my-5">
+
+    <!-- SECCIÓN 2: VIDEOS -->
+    <section aria-label="Videos">
+        <h2>Videos</h2>
+
+        {% for item in elementos %}
+            {% if item.tipo == 'video' or item.url_externa %}
+                <article style="margin-bottom: 30px; padding: 15px; background: #f9f9f9; border-left: 4px solid #8b0000;">
+                    <h3>{{ item.title }} <small>({{ item.get_tipo_display }})</small></h3>
+                    <p>{{ item.description }}</p>
+
+                    <!-- Bloque para enlaces externos (YouTube / otros) -->
+                    {% if item.url_externa %}
+                        <div style="margin: 15px 0;">
+                            {% if 'youtu.be/' in item.url_externa %}
+                                <iframe width="560" height="315"
+                                    src="https://www.youtube.com/embed/{{ item.url_externa|cut:'https://youtu.be/'|slice:':11' }}"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+
+                            {% elif 'watch?v=' in item.url_externa %}
+                                <iframe width="560" height="315"
+                                    src="https://www.youtube.com/embed/{{ item.url_externa|cut:'https://www.youtube.com/watch?v='|cut:'&'|slice:':11' }}"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+
+                            {% elif 'embed/' in item.url_externa %}
+                                <iframe width="560" height="315"
+                                    src="{{ item.url_externa }}"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+
+                            {% else %}
+                                <iframe width="560" height="315"
+                                    src="{{ item.url_externa }}"
+                                    title="Video externo"
+                                    frameborder="0"
+                                    allowfullscreen>
+                                </iframe>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <!-- Archivo local (mp4 o mp3) -->
+                    {% if item.archivo %}
+                        <p>
+                            {% if item.tipo == 'audio' %}
+                                <audio controls>
+                                    <source src="{{ item.archivo.url }}" type="audio/mpeg">
+                                    Tu navegador no soporta elementos de audio.
+                                </audio>
+                            {% else %}
+                                <video width="480" height="320" controls>
+                                    <source src="{{ item.archivo.url }}" type="video/mp4">
+                                    Tu navegador no soporta video.
+                                </video>
+                            {% endif %}
+                        </p>
+                    {% endif %}
+
+                    <p><small>Publicado el {{ item.published_at|date:"d M Y" }}</small></p>
+                </article>
+            {% endif %}
+        {% empty %}
+            <p>Aún no hay archivos multimedia cargados. Entra al <a href="{% url 'admin:index' %}">Panel de Administración</a> para agregar el primero.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Revista - Bolero en Chile{% endblock %}
+
+{% block content %}
+    <h1>Revista Bolero en Chile</h1>
+    <p>Crónicas, ensayos y publicaciones sobre el bolero.</p>
+    
+    <!-- Pestañas de subsecciones -->
+    <ul class="nav nav-tabs my-4">
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'todos' %}active{% endif %}" href="{% url 'revista_index' %}">Todos</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'historia' %}active{% endif %}" href="{% url 'revista_seccion' 'historia' %}">Historia del bolero en Chile</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'reflexiones' %}active{% endif %}" href="{% url 'revista_seccion' 'reflexiones' %}">El bolero en Chile en la actualidad</a>
+        </li>
+    </ul>
+
+    <hr style="margin: 20px 0;">
+
+    {% if articulos %}
+        <ul class="list-unstyled">
+            {% for articulo in articulos %}
+                <li style="margin-bottom: 25px;" class="border-bottom pb-3">
+                    <span class="badge bg-secondary mb-1">{{ articulo.get_seccion_display }}</span>
+                    <h2><a href="{% url 'revista_detail' articulo.slug %}" class="text-decoration-none">{{ articulo.title }}</a></h2>
+                    <small class="text-muted">Por <strong>{{ articulo.author }}</strong> | Publicado el {{ articulo.published_at|date:"d M Y" }}</small>
+                    
+                    <!-- Imagen de portada en el listado corregida -->
+                    {% if articulo.imagen %}
+                        <div style="margin: 10px 0;">
+                            <img src="{{ articulo.imagen.url }}" alt="{{ articulo.title }}" style="max-width: 300px; height: auto; border-radius: 4px;" class="img-fluid">
+                        </div>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">No hay artículos publicados en esta sección todavía.</p>
+    {% endif %}
+{% endblock %}

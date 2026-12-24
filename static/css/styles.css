@@ -1,0 +1,288 @@
+/* ==========================================
+   BOLERO EN CHILE - Estilos: Papel Antiguo
+   ========================================== */
+
+/* 1. Fondo general de la página (Marfil / Pergamino Suave) */
+body {
+    background-color: #fcf8f2;
+    color: #2d241e; /* Marrón café oscuro muy elegante para el texto */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* 2. Barra de navegación global unificada */
+.navbar-global {
+    background-color: #f4ede2; /* Un tono pergamino ligeramente más tostado */
+    padding: 20px 40px;
+    display: flex;
+    gap: 40px; /* Mayor separación general entre el logo y los elementos */
+    align-items: center;
+    border-bottom: 1px solid #e7dfd3;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Contenedor interno para los enlaces de texto de la barra */
+.navbar-global .nav-links {
+    display: flex;
+    gap: 35px; /* Mayor separación específica entre cada nombre de sección */
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-global a {
+    color: #4b382a;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-global a:hover {
+    color: #9a3412; /* Terracota / Siena tostada al pasar el cursor */
+}
+
+/* Alineación de ícono + texto en cada enlace del menú */
+.nav-link-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.nav-link-item:hover .nav-icon {
+    transform: translateY(-1px);
+}
+
+/* 3. Contenedor principal de las vistas (Blanco puro para destacar sobre el marfil) */
+.container-principal {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(45, 36, 30, 0.06);
+    border: 1px solid #e7dfd3;
+}
+
+/* 4. Tipografía y Encabezados */
+h1, h2, h3, h4, h5, h6 {
+    color: #1f1713;
+    margin-top: 0;
+}
+
+p {
+    color: #4b382a; /* Tono café suave y cálido para párrafos */
+}
+
+/* 5. Enlaces generales en el sitio */
+a {
+    color: #9a3412; /* Terracota bohemio */
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #c2410c;
+    text-decoration: underline;
+}
+
+/* 6. Utilidades e imágenes */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+.rounded {
+    border-radius: 6px;
+}
+
+/* 7. Pestañas de la Revista (Corregidas y horizontales) */
+.nav-tabs {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    padding-left: 0;
+    border-bottom: 1px solid #e7dfd3;
+    margin-bottom: 1.5rem;
+}
+
+.nav-tabs .nav-item {
+    list-style: none;
+    margin-bottom: 0;
+}
+
+.nav-tabs .nav-link {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #78716c;
+    border: none;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #292524;
+    border: none;
+}
+
+.nav-tabs .nav-link.active {
+    color: #9a3412;
+    background-color: transparent;
+    border-bottom: 2px solid #9a3412;
+    font-weight: bold;
+}
+
+/* 8. Botones personalizados */
+.btn-outline-secondary {
+    color: #4b382a;
+    border: 1px solid #d6c9b8;
+    background-color: transparent;
+    padding: 8px 16px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f4ede2;
+    color: #1f1713;
+    text-decoration: none;
+}
+
+/* 9. Estilos para el logo en la barra de navegación */
+.brand-logo-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.site-logo {
+    height: 140px;
+    width: auto;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+}
+
+.site-logo:hover {
+    opacity: 0.9;
+}
+
+/* 10. Estilos para la sección Quiénes somos */
+.quienes-somos-page .qs-kicker {
+    display: inline-block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9a3412;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.quienes-somos-page h1 {
+    font-size: 2rem;
+    margin-bottom: 14px;
+}
+
+.quienes-somos-page .qs-lead {
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: #2d241e;
+}
+
+.qs-divider {
+    border: 0;
+    border-top: 1px solid #e7dfd3;
+    margin: 28px 0;
+}
+
+.qs-section h2 {
+    font-size: 1.35rem;
+    color: #1f1713;
+    border-left: 3px solid #9a3412;
+    padding-left: 12px;
+    margin-bottom: 16px;
+}
+
+.qs-section p {
+    line-height: 1.75;
+    margin-bottom: 14px;
+}
+
+/* Ficha biográfica del fundador */
+.perfil-card {
+    background-color: #fcf8f2;
+    border: 1px solid #e7dfd3;
+    border-radius: 8px;
+    padding: 24px 26px;
+}
+
+.perfil-header {
+    border-bottom: 1px solid #e7dfd3;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.perfil-header h3 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+    color: #1f1713;
+}
+
+.perfil-alias {
+    font-weight: 400;
+    color: #9a3412;
+}
+
+.perfil-rol {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #6b5344;
+}
+
+.perfil-bio p:last-child {
+    margin-bottom: 0;
+}
+
+/* Bloque de convocatoria y contacto */
+.convocatoria-box {
+    background-color: #f4ede2;
+    border: 1px solid #e0d4c3;
+    border-radius: 8px;
+    padding: 24px 26px;
+}
+
+.convocatoria-lista {
+    margin: 16px 0 20px 0;
+    padding-left: 20px;
+    color: #2d241e;
+}
+
+.convocatoria-lista li {
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+.contacto-callout {
+    background-color: #ffffff;
+    border: 1px solid #d6c9b8;
+    border-left: 4px solid #9a3412;
+    border-radius: 6px;
+    padding: 16px 20px;
+}
+
+.contacto-callout p {
+    margin: 0 0 6px 0;
+}
+
+.contacto-email {
+    margin: 0 !important;
+    font-size: 1.15rem;
+    font-weight: 700;
+}

@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Noticias - Bolero en Chile{% endblock %}
+
+{% block content %}
+    <div style="max-width: 800px; margin: 0 auto;">
+        <h1>Noticias y Actualidad</h1>
+        <p>Novedades, lanzamientos y carteleras.</p>
+        
+        <hr style="margin: 20px 0;">
+
+        {% if noticias %}
+            <ul>
+                {% for noticia in noticias %}
+                    <li style="margin-bottom: 20px;">
+                        <h2><a href="{% url 'noticia_detail' noticia.slug %}">{{ noticia.title }}</a></h2>
+                        <small>Publicado el {{ noticia.published_at|date:"d M Y" }}</small>
+                        {% if noticia.bajada %}
+                            <p>{{ noticia.bajada }}</p>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay noticias publicadas todavía. Puedes agregarlas desde el <a href="{% url 'admin:index' %}">Panel de Administración</a>.</p>
+        {% endif %}
+    </div>
+{% endblock %}
